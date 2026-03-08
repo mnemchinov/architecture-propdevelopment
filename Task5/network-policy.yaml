@@ -1,0 +1,311 @@
+---
+# Namespace для сервисов "Умный дом"
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: smart-home
+  labels:
+    name: smart-home
+    purpose: smart-home-services
+
+---
+# Service: front-end (UI)
+apiVersion: v1
+kind: Service
+metadata:
+  name: front-end-app
+  namespace: smart-home
+spec:
+  selector:
+    role: front-end
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+
+---
+# Deployment: front-end
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-end-app
+  namespace: smart-home
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: front-end
+  template:
+    metadata:
+      labels:
+        role: front-end
+        app: front-end-app
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+
+---
+# Service: back-end-api
+apiVersion: v1
+kind: Service
+metadata:
+  name: back-end-api-app
+  namespace: smart-home
+spec:
+  selector:
+    role: back-end-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+
+---
+# Deployment: back-end-api
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back-end-api-app
+  namespace: smart-home
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: back-end-api
+  template:
+    metadata:
+      labels:
+        role: back-end-api
+        app: back-end-api-app
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+
+---
+# Service: admin-front-end
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-front-end-app
+  namespace: smart-home
+spec:
+  selector:
+    role: admin-front-end
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+
+---
+# Deployment: admin-front-end
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-front-end-app
+  namespace: smart-home
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: admin-front-end
+  template:
+    metadata:
+      labels:
+        role: admin-front-end
+        app: admin-front-end-app
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+
+---
+# Service: admin-back-end-api
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-back-end-api-app
+  namespace: smart-home
+spec:
+  selector:
+    role: admin-back-end-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+
+---
+# Deployment: admin-back-end-api
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-back-end-api-app
+  namespace: smart-home
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: admin-back-end-api
+  template:
+    metadata:
+      labels:
+        role: admin-back-end-api
+        app: admin-back-end-api-app
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+
+---
+# NetworkPolicy: Разрешение трафика между front-end и back-end-api
+# Запрет трафика между admin и non-admin сервисами
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-access
+  namespace: smart-home
+spec:
+  # Политика применяется ко всем подам в namespace
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+
+  # Входящий трафик (Ingress)
+  ingress:
+    # Разрешить трафик от front-end к back-end-api
+    - from:
+        - podSelector:
+            matchLabels:
+              role: front-end
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить трафик от admin-front-end к admin-back-end-api
+    - from:
+        - podSelector:
+            matchLabels:
+              role: admin-front-end
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить трафик от front-end к front-end (self)
+    - from:
+        - podSelector:
+            matchLabels:
+              role: front-end
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить трафик от back-end-api к back-end-api (self)
+    - from:
+        - podSelector:
+            matchLabels:
+              role: back-end-api
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить трафик от admin-front-end к admin-front-end (self)
+    - from:
+        - podSelector:
+            matchLabels:
+              role: admin-front-end
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить трафик от admin-back-end-api к admin-back-end-api (self)
+    - from:
+        - podSelector:
+            matchLabels:
+              role: admin-back-end-api
+      ports:
+        - protocol: TCP
+          port: 80
+
+  # Исходящий трафик (Egress)
+  egress:
+    # Разрешить трафик от front-end к back-end-api
+    - to:
+        - podSelector:
+            matchLabels:
+              role: back-end-api
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить трафик от admin-front-end к admin-back-end-api
+    - to:
+        - podSelector:
+            matchLabels:
+              role: admin-back-end-api
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить исходящий self-трафик для каждого сервиса
+    # front-end -> front-end
+    - to:
+        - podSelector:
+            matchLabels:
+              role: front-end
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # back-end-api -> back-end-api
+    - to:
+        - podSelector:
+            matchLabels:
+              role: back-end-api
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # admin-front-end -> admin-front-end
+    - to:
+        - podSelector:
+            matchLabels:
+              role: admin-front-end
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # admin-back-end-api -> admin-back-end-api
+    - to:
+        - podSelector:
+            matchLabels:
+              role: admin-back-end-api
+      ports:
+        - protocol: TCP
+          port: 80
+
+    # Разрешить DNS (CoreDNS)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

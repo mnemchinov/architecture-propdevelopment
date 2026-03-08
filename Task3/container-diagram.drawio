@@ -1,0 +1,202 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" version="22.1.0">
+<diagram name="C4 Container - Умный дом" id="container-smart-home">
+<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="title" value="C4 Level 2 - Диаграмма контейнеров (Умный дом)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1" vertex="1" parent="1">
+<mxGeometry x="450" y="20" width="500" height="40" as="geometry"/>
+</mxCell>
+<!-- PropDevelopment System -->
+<mxCell id="prop-sys" value="Система PropDevelopment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=top;spacing=10;fontSize=14;fontStyle=1" vertex="1" parent="1">
+<mxGeometry x="100" y="200" width="1200" height="620" as="geometry"/>
+</mxCell>
+<!-- Domain: Продажи -->
+<mxCell id="sales-domain" value="Домен: Продажи" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=1" vertex="1" parent="1">
+<mxGeometry x="120" y="210" width="100" height="20" as="geometry"/>
+</mxCell>
+<!-- Domain: ЖКУ -->
+<mxCell id="jku-domain" value="Домен: ЖКУ" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=1" vertex="1" parent="1">
+<mxGeometry x="120" y="420" width="100" height="20" as="geometry"/>
+</mxCell>
+<!-- Domain: Умный дом (NEW) -->
+<mxCell id="sm-domain" value="Домен: Умный дом (НОВОЕ)" style="text;html=1;strokeColor=#666666;fillColor=#d5e8d4;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=1;fontColor=#28a745" vertex="1" parent="1">
+<mxGeometry x="500" y="210" width="160" height="20" as="geometry"/>
+</mxCell>
+<!-- Sales Domain Containers -->
+<mxCell id="store-front" value="Витрина продаж&#xa;─────────&#xa;JavaScript, React" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="140" y="240" width="120" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="client-mart" value="client-mart-app&#xa;─────────&#xa;Kotlin, Spring Boot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="280" y="240" width="120" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="client-crm" value="client-crm-app&#xa;─────────&#xa;Kotlin, Spring Boot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="280" y="340" width="120" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="auth-sales" value="auth-service-1&#xa;─────────&#xa;Keycloak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="140" y="340" width="120" height="80" as="geometry"/>
+</mxCell>
+<!-- ЖКУ Domain Containers -->
+<mxCell id="mobile-app" value="Мобильное приложение&#xa;собственников&#xa;─────────&#xa;iOS, Android" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="140" y="450" width="140" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="tenant-core" value="tenant-core-app&#xa;─────────&#xa;Kotlin, Spring Boot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="300" y="450" width="140" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="tenant-crm" value="CRM собственников&#xa;─────────&#xa;Kotlin, Spring Boot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="460" y="450" width="140" height="80" as="geometry"/>
+</mxCell>
+<!-- NEW: Smart Home Domain -->
+<mxCell id="smart-home-api" value="smart-home-api&#xa;─────────&#xa;Kotlin, Spring Boot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="520" y="240" width="140" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="intercom-svc" value="intercom-service&#xa;─────────&#xa;Python, FastAPI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="680" y="240" width="140" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="intercom-db" value="intercom-db&#xa;─────────&#xa;PostgreSQL" style="shape=cylinder3;size=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=4;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="720" y="330" width="60" height="50" as="geometry"/>
+</mxCell>
+<mxCell id="barrier-svc" value="barrier-service&#xa;─────────&#xa;Python, FastAPI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="520" y="340" width="140" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="barrier-db" value="barrier-db&#xa;─────────&#xa;PostgreSQL" style="shape=cylinder3;size=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=4;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="560" y="430" width="60" height="50" as="geometry"/>
+</mxCell>
+<mxCell id="biometric-proc" value="biometric-processor&#xa;─────────&#xa;Python, AI/ML" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="680" y="430" width="140" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="anpr-proc" value="anpr-processor&#xa;─────────&#xa;Python, AI/ML" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="840" y="340" width="140" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="anpr-db" value="anpr-db&#xa;─────────&#xa;PostgreSQL" style="shape=cylinder3;size=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=4;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="880" y="430" width="60" height="50" as="geometry"/>
+</mxCell>
+<mxCell id="device-registry" value="device-registry&#xa;─────────&#xa;PostgreSQL" style="shape=cylinder3;size=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=4;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="540" y="530" width="80" height="50" as="geometry"/>
+</mxCell>
+<mxCell id="access-logs" value="access-logs&#xa;─────────&#xa;MongoDB" style="shape=cylinder3;size=12;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;spacing=4;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="640" y="530" width="80" height="50" as="geometry"/>
+</mxCell>
+<!-- Auth Service -->
+<mxCell id="auth-jku" value="auth-service-1&#xa;─────────&#xa;Keycloak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=6;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="460" y="550" width="120" height="80" as="geometry"/>
+</mxCell>
+<mxCell id="auth-db" value="auth-db&#xa;─────────&#xa;PostgreSQL" style="shape=cylinder3;size=12;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;spacing=4;fontSize=10" vertex="1" parent="1">
+<mxGeometry x="460" y="640" width="60" height="40" as="geometry"/>
+</mxCell>
+<!-- External Systems -->
+<mxCell id="partner-platform" value="[Внешняя система]&#xa;Платформа &quot;Умный дом&quot;&#xa;(Партнёр)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=middle;spacing=8;fontSize=11" vertex="1" parent="1">
+<mxGeometry x="1100" y="350" width="180" height="90" as="geometry"/>
+</mxCell>
+<mxCell id="res-supplier" value="[Внешняя система]&#xa;Поставщик ЖКХ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=middle;spacing=8;fontSize=11" vertex="1" parent="1">
+<mxGeometry x="1100" y="500" width="160" height="60" as="geometry"/>
+</mxCell>
+<mxCell id="payment-sys" value="[Внешняя система]&#xa;Платёжная система" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=center;verticalAlign=middle;spacing=8;fontSize=11" vertex="1" parent="1">
+<mxGeometry x="1100" y="580" width="160" height="60" as="geometry"/>
+</mxCell>
+<!-- Relationships -->
+<mxCell id="r1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="mobile-app" target="smart-home-api">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r1l" value="[REST]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r1">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="mobile-app" target="auth-jku">
+<mxGeometry relative="1" as="geometry">
+<Array as="points">
+<mxPoint x="300" y="500"/>
+<mxPoint x="400" y="500"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="r2l" value="[OIDC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r2">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="smart-home-api" target="tenant-core">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r3l" value="[REST]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r3">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="smart-home-api" target="intercom-svc">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r4l" value="[gRPC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r4">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="smart-home-api" target="barrier-svc">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r5l" value="[gRPC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r5">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="intercom-svc" target="intercom-db">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r6l" value="[JDBC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r6">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="barrier-svc" target="barrier-db">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r7l" value="[JDBC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r7">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="intercom-svc" target="biometric-proc">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r8l" value="[gRPC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r8">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="barrier-svc" target="anpr-proc">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r9l" value="[gRPC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r9">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="anpr-proc" target="anpr-db">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r10l" value="[JDBC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r10">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="smart-home-api" target="device-registry">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r11l" value="[JDBC]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r11">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1" edge="1" parent="1" source="smart-home-api" target="access-logs">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r12l" value="[Mongo]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r12">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;dashed=1" edge="1" parent="1" source="intercom-svc" target="partner-platform">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r13l" value="[MQTT]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r13">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;dashed=1" edge="1" parent="1" source="barrier-svc" target="partner-platform">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r14l" value="[MQTT]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r14">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;dashed=1" edge="1" parent="1" source="tenant-core" target="res-supplier">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r15l" value="[REST]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r15">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1;dashed=1" edge="1" parent="1" source="tenant-core" target="payment-sys">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+<mxCell id="r16l" value="[REST]" style="edgeLabel;html=1;align=center;resizable=0;points=[];fontSize=9" vertex="1" parent="r16">
+<mxGeometry relative="1" as="geometry"/>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>
